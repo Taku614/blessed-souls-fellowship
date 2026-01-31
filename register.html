@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | BSF INTER D</title>
+    <style>
+        /* Shifting Multi-Color Glitter Animation */
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .input-box:focus {
+            outline: 3px solid #7000ff;
+            transform: scale(1.01);
+        }
+
+        .submit-btn:hover {
+            filter: brightness(1.2);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body style="
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(-45deg, #ff0055, #7000ff, #00d4ff, #00ff88, #ffcc00);
+    background-size: 400% 400%;
+    animation: flow 12s ease infinite;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+">
+
+    <div style="
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(20px);
+        padding: 50px 40px;
+        border-radius: 30px;
+        width: 420px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255,255,255,0.2);
+        text-align: center;
+    ">
+
+        <h2 style="color: white; margin-bottom: 5px; font-size: 32px; letter-spacing: -1px;">Join BSF INTER D</h2>
+        <p style="color: #f3f8f6; font-weight: bold; margin-bottom: 35px; text-transform: uppercase; font-size: 12px; letter-spacing: 2px;">BSF REGISTRATION</p>
+
+        <form method="post" action="register.php">
+
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label style="color: white; font-size: 12px; margin-left: 5px; font-weight: bold;">USERNAME</label>
+                  <input id="reg-username" type="text"
+                      name="username"
+                      required
+                      minlength="4"
+                      pattern="[A-Za-z0-9_\-]{4,30}"
+                      placeholder="Choose a username"
+                      style="width: 100%; padding: 15px; margin-top: 5px; border-radius: 10px; border: none; background: white; color: #333; font-size: 16px; font-weight: 600; box-sizing: border-box;" class="input-box">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 30px;">
+                <label style="color: white; font-size: 12px; margin-left: 5px; font-weight: bold;">CREATE PASSWORD</label>
+                <input type="password" 
+                       name="password"
+                       required 
+                       minlength="4"
+                       placeholder="Minimum 4 characters"
+                       style="width: 100%; padding: 15px; margin-top: 5px; border-radius: 10px; border: none; background: white; color: #333; font-size: 16px; font-weight: 600; box-sizing: border-box;" class="input-box">
+            </div>
+
+            <button type="submit" class="submit-btn" style="
+                width: 100%;
+                padding: 18px;
+                border: none;
+                border-radius: 50px;
+                background: #ff1100;
+                color: #fafaf7;
+                font-size: 18px;
+                font-weight: 900;
+                letter-spacing: 1px;
+                transition: 0.3s;
+                box-shadow: 0 10px 20px rgba(20, 5, 5, 0.938);
+            ">REGISTER & CONTINUE</button>
+
+            <div style="margin-top:10px; text-align:center;">
+                <button type="button" onclick="window.location.href='home.html';" class="submit-btn" style="background:#28a745;margin-top:8px;padding:12px 18px;border-radius:50px;border:none;color:#fff;">Already a user? Login</button>
+            </div>
+
+        </form>
+
+        <div style="margin-top: 40px; border-top: 1px solid rgba(243, 11, 11, 0.911); padding-top: 20px;">
+            <p style="color: #f5f9fa; font-weight: 900; font-size: 20px; margin: 0; text-shadow: 0 0 10px rgba(255, 204, 0, 0.4);">
+                Carnival GUDDIES
+            </p>
+            <p style="color: white; font-size: 10px; opacity: 0.5; margin-top: 5px; letter-spacing: 2px;">SECURE SERVER v2.0</p>
+        </div>
+    </div>
+
+</body>
+</html>

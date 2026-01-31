@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Group B | WarCraft Prayer Points</title>
+
+<style>
+/* Glitter Background Animation */
+@keyframes glitterFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: linear-gradient(-45deg, #140000, #330000, #ff0033, #1a0000);
+    background-size: 400% 400%;
+    animation: glitterFlow 14s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Main Card */
+.main-card {
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(20px);
+    border-radius: 40px;
+    padding: 40px 30px;
+    width: 95%;
+    max-width: 500px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+/* Title */
+h1 {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+    color: #ffcc00;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+/* Prayer Button */
+.prayer-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: 800;
+    font-size: 16px;
+    text-align: left;
+}
+
+.prayer-item:hover {
+    background: #ff0033;
+    color: #000;
+    transform: scale(1.05);
+}
+
+/* Navigation Buttons */
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.nav-buttons button {
+    background: #ffcc00;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 15px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.nav-buttons button:hover {
+    background: #ffaa00;
+}
+
+/* Footer */
+.footer {
+    margin-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 15px;
+    font-weight: 900;
+    color: #00ffcc;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-card">
+
+<h1>WARCRAFT PRAYER POINTS</h1>
+<p class="subtitle">Group B – Spiritual Warfare & Deliverance</p>
+
+<!-- Prayer List -->
+<div class="prayer-item" onclick="go(prayer1)">Against kuitirwa hutsinye</div>
+<div class="prayer-item" onclick="go(prayer2)">Against kukandirwa mhepo</div>
+<div class="prayer-item" onclick="go(prayer3)">Against zvakatsipikwa</div>
+<div class="prayer-item" onclick="go(prayer4)">To loosen your tongue</div>
+<div class="prayer-item" onclick="go(prayer5)">Against premature death</div>
+<div class="prayer-item" onclick="go(prayer6)">Against yokes & curses</div>
+<div class="prayer-item" onclick="go(prayer7)">Against enemies of progress</div>
+<div class="prayer-item" onclick="go(prayer8)">Against mweya wemumvura</div>
+<div class="prayer-item" onclick="go(prayer9)">Kuisa muvengi pasi</div>
+<div class="prayer-item" onclick="go(prayer10)">Against monitoring spirits</div>
+<div class="prayer-item" onclick="go(prayer11)">Releasing Angels</div>
+<div class="prayer-item" onclick="go(prayer12)">Against family curses</div>
+<div class="prayer-item" onclick="go(prayer13)">Against spirit of desperation</div>
+<div class="prayer-item" onclick="go(prayer14)">Against sudden death</div>
+<div class="prayer-item" onclick="go(prayer15)">Against stubborn spirits</div>
+<div class="prayer-item" onclick="go(prayer16)">Back to sender</div>
+<div class="prayer-item" onclick="go(prayer17)">Against kugarwa</div>
+<div class="prayer-item" onclick="go(prayer18)">Against territories</div>
+<div class="prayer-item" onclick="go(prayer19)">Protection prayers</div>
+<div class="prayer-item" onclick="go(prayer20)">Totem gate</div>
+<div class="prayer-item" onclick="go(prayer21)">Endings</div>
+<div class="prayer-item" onclick="go(prayer22)">Children declaration</div>
+<div class="prayer-item" onclick="go(prayer23)">Self deliverance</div>
+<div class="prayer-item" onclick="go(prayer24)">Powerful prayer points</div>
+<div class="prayer-item" onclick="go(prayer25)">Godcraft</div>
+<div class="prayer-item" onclick="go(prayer26)">Closed doors</div>
+<div class="prayer-item" onclick="go(prayer27)">Against kuremerwa</div>
+<div class="prayer-item" onclick="go(prayer28)">Against kudzimaidzwa</div>
+<div class="prayer-item" onclick="go(prayer29)">Speaking the Blood of Jesus</div>
+<div class="prayer-item" onclick="go(prayer30)">Against miscarriage</div>
+<div class="prayer-item" onclick="go(prayer31)">Charm & charmers</div>
+<div class="prayer-item" onclick="go(prayer32)">Against mitoro & kutukwa</div>
+<div class="prayer-item" onclick="go(prayer33)">Marwei warfare</div>
+<div class="prayer-item" onclick="go(prayer34)">Journey mercies</div>
+<div class="prayer-item" onclick="go(prayer35)">Extreme situations</div>
+<div class="prayer-item" onclick="go(prayer36)">Against evil covenants</div>
+<div class="prayer-item" onclick="go(prayer37)">Godcraft 2</div>
+<div class="prayer-item" onclick="go(prayer38)">Hierarchy of the Devil</div>
+
+<!-- Navigation -->
+<div class="nav-buttons">
+<button onclick="window.location.href='prayer_group.html'">⬅ Groups</button>
+<button onclick="window.location.href=' ../home.html'">🏠 Home</button>
+</div>
+
+<div class="footer">BSF INTER D</div>
+
+</div>
+
+<script>
+/* Prayer content variables */
+var prayer1  = "prayer_content1B.html";
+var prayer2  = "prayer_content2B.html";
+var prayer3  = "prayer_content3B.html";
+var prayer4  = "prayer_content4B.html";
+var prayer5  = "prayer_content5B.html";
+var prayer6  = "prayer_content6B.html";
+var prayer7  = "prayer_content7B.html";
+var prayer8  = "prayer_content8B.html";
+var prayer9  = "prayer_content9B.html";
+var prayer10 = "prayer_content10B.html";
+var prayer11 = "prayer_content11B.html";
+var prayer12 = "prayer_content12B.html";
+var prayer13 = "prayer_content13B.html";
+var prayer14 = "prayer_content14B.html";
+var prayer15 = "prayer_content15B.html";
+var prayer16 = "prayer_content16B.html";
+var prayer17 = "prayer_content17B.html";
+var prayer18 = "prayer_content18B.html";
+var prayer19 = "prayer_content19B.html";
+var prayer20 = "prayer_content20B.html";
+var prayer21 = "prayer_content21B.html";
+var prayer22 = "prayer_content22B.html";
+var prayer23 = "prayer_content23B.html";
+var prayer24 = "prayer_content24B.html";
+var prayer25 = "prayer_content25B.html";
+var prayer26 = "prayer_content26B.html";
+var prayer27 = "prayer_content27B.html";
+var prayer28 = "prayer_content28B.html";
+var prayer29 = "prayer_content29B.html";
+var prayer30 = "prayer_content30B.html";
+var prayer31 = "prayer_content31B.html";
+var prayer32 = "prayer_content32B.html";
+var prayer33 = "prayer_content33B.html";
+var prayer34 = "prayer_content34B.html";
+var prayer35 = "prayer_content35B.html";
+var prayer36 = "prayer_content36B.html";
+var prayer37 = "prayer_content37B.html";
+var prayer38 = "prayer_content38B.html";
+
+/* Redirect */
+function go(page) {
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>

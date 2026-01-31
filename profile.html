@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Telegram Clone</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <button id="back-btn" class="back-btn"><i class="fas fa-arrow-left"></i></button>
+        <h1 class="header-title">Profile</h1>
+        <button id="edit-btn" class="edit-btn">Edit</button>
+    </header>
+
+    <main class="profile-container">
+        <div class="card">
+            <!-- View Mode -->
+            <div id="view-mode">
+                <div class="profile-pic-wrapper">
+                    <div class="profile-pic">
+                        <img id="profile-pic-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile Picture">
+                    </div>
+                </div>
+
+                <div class="profile-info">
+                    <h2 id="display-name" class="name">Your Name</h2>
+                    <p id="display-username" class="username"></p>
+                    <p id="display-bio" class="bio">No bio yet</p>
+                </div>
+
+                <div class="details">
+                    <div class="detail-item">
+                        <span class="detail-label">Phone</span>
+                        <span id="display-phone" class="detail-value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Email</span>
+                        <span id="display-email" class="detail-value"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Mode -->
+            <div id="edit-mode" class="edit-form">
+            <div class="profile-pic-wrapper">
+                <div class="profile-pic">
+                    <img id="edit-profile-pic-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile Picture">
+                </div>
+                <button id="edit-pic-btn" class="edit-pic-btn"><i class="fas fa-camera"></i></button>
+                <input type="file" id="pic-input" accept="image/*" class="hidden">
+            </div>
+
+            <div class="form-group">
+                <label for="edit-name" class="form-label">Name</label>
+                <input type="text" id="edit-name" class="form-input" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label for="edit-username" class="form-label">Username</label>
+                <input type="text" id="edit-username" class="form-input" placeholder="Enter username (optional)">
+            </div>
+
+            <div class="form-group">
+                <label for="edit-bio" class="form-label">Bio</label>
+                <textarea id="edit-bio" class="form-textarea" placeholder="Tell something about yourself"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="edit-phone" class="form-label">Phone</label>
+                <input type="tel" id="edit-phone" class="form-input" placeholder="Enter phone number">
+            </div>
+
+            <div class="form-group">
+                <label for="edit-email" class="form-label">Email</label>
+                <input type="email" id="edit-email" class="form-input" placeholder="Enter email address">
+            </div>
+
+            <button id="save-btn" class="save-btn">Save</button>
+            <button id="cancel-btn" class="cancel-btn">Cancel</button>
+            </div> <!-- end edit-mode -->
+        </div> <!-- end card -->
+    </main>
+
+    <script src="profile.js"></script>
+</body>
+</html>

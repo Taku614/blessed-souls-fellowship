@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permissions | BSF INTER D</title>
+
+<style>
+@keyframes bgFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1b1b1b);
+    background-size: 400% 400%;
+    animation: bgFlow 14s ease infinite;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+.card {
+    width: 420px;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(18px);
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 5px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.75;
+    margin-bottom: 30px;
+}
+
+.permission {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    padding: 15px 18px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.permission:hover {
+    background: rgba(0,255,150,0.25);
+    transform: scale(1.03);
+}
+
+.permission span {
+    font-weight: 700;
+}
+
+.permission button {
+    background: #00ff99;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.permission button:hover {
+    background: #00cc7a;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    background: rgba(255,255,255,0.15);
+    padding: 10px 18px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 700;
+}
+
+.nav-buttons a:hover {
+    background: #ffcc00;
+    color: #000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Permissions</h1>
+    <p class="subtitle">Allow access to enhance your experience</p>
+
+    <div class="permission">
+        <span>📷 Camera</span>
+        <button onclick="requestCamera()">Allow</button>
+    </div>
+
+    <div class="permission">
+        <span>🎤 Microphone</span>
+        <button onclick="requestMic()">Allow</button>
+    </div>
+
+    <div class="permission">
+        <span>📍 Location (GPS)</span>
+        <button onclick="requestLocation()">Allow</button>
+    </div>
+
+    <div class="permission">
+        <span>🔔 Notifications</span>
+        <button onclick="requestNotifications()">Allow</button>
+    </div>
+
+    <div class="permission">
+        <span>🖼 Photos & Videos</span>
+        <button onclick="requestMedia()">Allow</button>
+    </div>
+
+    <div class="permission">
+        <span>📇 Contacts</span>
+        <button onclick="alert('Contacts permission requires a mobile app or PWA')">Info</button>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="home.html">🏠 Home</a>
+        <a href="profile.html">👤 Profile</a>
+    </div>
+</div>
+
+<script>
+function requestCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(() => alert("Camera access granted"))
+    .catch(() => alert("Camera access denied"));
+}
+
+function requestMic() {
+    navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(() => alert("Microphone access granted"))
+    .catch(() => alert("Microphone access denied"));
+}
+
+function requestLocation() {
+    navigator.geolocation.getCurrentPosition(
+        () => alert("Location access granted"),
+        () => alert("Location access denied")
+    );
+}
+
+function requestNotifications() {
+    Notification.requestPermission().then(permission => {
+        alert("Notification permission: " + permission);
+    });
+}
+
+function requestMedia() {
+    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+    .then(() => alert("Media access granted"))
+    .catch(() => alert("Media access denied"));
+}
+</script>
+
+</body>
+</html>

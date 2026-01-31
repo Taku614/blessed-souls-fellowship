@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSF INTER D | Home</title>
+
+<style>
+  :root{--wa-green:#25D366;--wa-dark:#075E54;--card:#ffffff14;--muted:#eafaf1}
+
+  html,body{height:100%;margin:0}
+  body{
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight:700;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    color:var(--muted);
+    /* WhatsApp-like background: deep green gradient */
+    background-image: linear-gradient(180deg, #032c27 0%, #08695e 50%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  /* subtle repeating pattern overlay to mimic WhatsApp wallpaper texture */
+  body::before{
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 20px),
+                      repeating-linear-gradient(-45deg, rgba(0,0,0,0.02) 0 1px, transparent 1px 18px);
+    opacity: 0.36;
+  }
+
+  .header{
+    text-align:center;padding:26px 12px;font-size:30px;font-weight:900;color:#ffffff;letter-spacing:1px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+  }
+
+  .container{padding:20px;max-width:1100px;margin:16px auto;width:94%}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+  .card{
+    background:var(--card);
+    backdrop-filter: blur(6px);
+    border-radius:16px;padding:20px 12px;text-align:center;font-weight:800;font-size:14px;cursor:pointer;transition:transform .18s ease,background .12s,color .12s;border:1px solid rgba(255,255,255,0.06);
+    color:var(--muted)
+  }
+
+  .card:hover{background:var(--wa-green);color:#002b20;transform:translateY(-6px) scale(1.03)}
+
+  .footer{text-align:center;margin-top:28px;font-weight:800;opacity:0.95;color:#faf8f4}
+
+  @media (max-width: 900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width: 420px){.grid{grid-template-columns:repeat(1,1fr)} .header{font-size:20px}}
+</style>
+</head>
+
+<body>
+
+<div class="header">BSF INTER D</div>
+<div id="welcomeMsg" style="text-align:center;color:#eafaf1;font-weight:800;margin-top:8px;font-size:16px"></div>
+
+<div class="container">
+    <div class="grid">
+
+        <div class="card" onclick="goPrayer()">Prayer Points</div>
+        <div class="card" onclick="goYouth()">Youth</div>
+        <div class="card" onclick="goFasting()">Prayer & Fasting</div>
+        <div class="card" onclick="goDreams()">Hope Nedudziro</div>
+
+        <div class="card" onclick="goBibleReading()">Daily Bible Reading</div>
+        <div class="card" onclick="goSolutions()">Prophetic Solutions</div>
+        <div class="card" onclick="goMharidzo()">Mharidzo</div>
+        <div class="card" onclick="goSermons()">Sermons</div>
+
+        <div class="card" onclick="goDeclarations()">Declarations</div>
+        <div class="card" onclick="goLadies()">Ladies Fellowship</div>
+        <div class="card" onclick="goBibleStudy()">Daily Bible Study</div>
+        <div class="card" onclick="goSettings()">Settings</div>
+               
+        <div class="card" onclick="goPdf()">Pdf</div>
+        <div class="card" onclick="goProfile()">Profile</div>
+        <div class="card" onclick="goPermissions()">Permissions</div>
+        <div class="card" onclick="goEmergency()">Emergency Help</div>
+
+
+    </div>
+</div>
+
+<div class="footer">Powered by Faith • Built with Purpose</div>
+
+<script>
+/* Navigation Variables */
+var prayerURL = "prayer1/language.html";
+var youthURL = "youth/language.html";
+var fastingURL = "fasting/language.html";
+var dreamsURL = "dreams/language.html";
+var bibleReadingURL = "readingB/language.html";
+var bibleStudyURL = "study/language.html";
+var solutionsURL = "solutions/language.html";
+var sermonsURL = "Sermons/language.html";
+var mharidzoURL = "mharidzo/language.html";
+var declarationsURL = "declaration/language.html";
+var ladiesURL = "laddies/language.html";
+var settingsURL = "settings.html";
+var pdfURL = "pdf/language.html";
+var profileURL = "profile.html";
+var permissionsURL = "permissions.html";
+var emergencyURL = "emergency.html";
+
+/* Functions */
+function goPrayer(){ location.href = prayerURL; }
+function goYouth(){ location.href = youthURL; }
+function goFasting(){ location.href = fastingURL; }
+function goDreams(){ location.href = dreamsURL; }
+function goBibleReading(){ location.href = bibleReadingURL; }
+function goBibleStudy(){ location.href = bibleStudyURL; }
+function goSolutions(){ location.href = solutionsURL; }
+function goSermons(){ location.href = sermonsURL; }
+function goMharidzo(){ location.href = mharidzoURL; }
+function goDeclarations(){ location.href = declarationsURL; }
+function goLadies(){ location.href = ladiesURL; }
+function goSettings(){ location.href = settingsURL; }
+function goPdf(){ location.href = pdfURL; }
+function goProfile(){ location.href = profileURL; }
+function goPermissions(){ location.href = permissionsURL; }
+function goEmergency(){ location.href = emergencyURL; }
+// show welcome message if `user` query param present
+;(function(){
+  function param(name){
+    var m = new RegExp('[?&]'+name+'=([^&]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g,' ')) : '';
+  }
+  var u = param('user');
+  if(u){
+    var el = document.getElementById('welcomeMsg');
+    if(el) el.textContent = 'Welcome, ' + u + '!';
+  }
+})();
+</script>
+
+</body>
+</html>

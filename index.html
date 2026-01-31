@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSF INTER D | Gateway</title>
+    <style>
+        /* Green Light Glitter Animation */
+        @keyframes greenGlitter {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            /* Technical Skill: Multi-tone Green Gradient */
+            background: linear-gradient(-45deg, #004d00, #00ff88, #002200, #00cc66);
+            background-size: 400% 400%;
+            animation: greenGlitter 8s ease infinite;
+            overflow: hidden;
+            color: white;
+        }
+
+        .portal-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 50px 40px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .description {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-signup {
+            background: #ffffff;
+            color: #004d00;
+        }
+
+        .btn-already {
+            background: rgba(0, 0, 0, 0.3);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .error-msg {
+            color: #ff4444;
+            font-size: 12px;
+            margin-top: 10px;
+            display: none;
+            background: rgba(0,0,0,0.4);
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-card">
+        <h1>BSF INTER D</h1>
+        <p class="description">Select your entry point</p>
+
+        <button class="btn btn-signup" id="signupBtn">Sign Up Now</button>
+        <button class="btn btn-already" id="alreadyBtn">Already a User</button>
+        
+        <div id="restrictionMsg" class="error-msg">
+            Restriction: No user data found. Please Sign Up first!
+        </div>
+
+        <div style="margin-top: 40px;">
+            <span style="color: #f1f1ee; font-weight: 900; letter-spacing: 2px;">Carnival GUDDIES</span>
+        </div>
+    </div>
+
+    <script>
+        // NAVIGATION VARIABLES
+        var loginPage = "login.html"; // Redirect for Sign Up
+        var homePage = "home.html";   // Redirect for existing users
+
+        // Technical Skill: Persistence Check
+        const signupBtn = document.getElementById('signupBtn');
+        const alreadyBtn = document.getElementById('alreadyBtn');
+        const errorMsg = document.getElementById('restrictionMsg');
+
+        // Action 1: Sign Up
+        signupBtn.addEventListener('click', function() {
+            window.location.href = loginPage;
+        });
+
+        // Action 2: Already a User (with Restriction Logic)
+        alreadyBtn.addEventListener('click', function() {
+            // Check LocalStorage for 'user_profile' (saved in your profile page)
+            const savedData = localStorage.getItem('user_profile');
+
+            if (savedData) {
+                // If data exists, allow entry to home
+                window.location.href = homePage;
+            } else {
+                // RESTRICTION: Show error and prevent entry
+                errorMsg.style.display = 'block';
+                
+                // Shake effect for the card
+                document.querySelector('.portal-card').style.animation = 'shake 0.4s';
+                setTimeout(() => {
+                    document.querySelector('.portal-card').style.animation = '';
+                }, 400);
+            }
+        });
+
+        // Shake animation for restriction feedback
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>

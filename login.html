@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f7f7f7;padding:40px}
+    .card{background:#fff;padding:20px;max-width:420px;margin:40px auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:4px}
+    button{padding:10px 14px;border:0;background:#007bff;color:#fff;border-radius:4px;cursor:pointer}
+    .small{font-size:90%;color:#666}
+    a.link{color:#007bff;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Login</h2>
+    <form method="post" action="login.php" id="loginForm">
+      <label>Username</label>
+      <input id="username" name="username" type="text" minlength="4" required placeholder="Enter username">
+      <label>Password</label>
+      <input id="password" name="password" type="password" minlength="4" required placeholder="Enter password">
+      <div style="margin-top:10px;">
+        <button type="submit">Login</button>
+      </div>
+    </form>
+    <p class="small" style="margin-top:12px;">Don't have an account? <a class="link" href="register.html">Register</a></p>
+  </div>
+
+  <script>
+    // Prefill username from query string if provided (e.g. register redirect)
+    (function(){
+      function param(name){
+        var m = new RegExp('[?&]'+name+'=([^&]*)').exec(location.search);
+        return m ? decodeURIComponent(m[1].replace(/\+/g,' ')) : '';
+      }
+      var u = param('username');
+      if(u){ document.getElementById('username').value = u; document.getElementById('password').focus(); }
+    })();
+
+    // Optional client-side safeguard: prevent submission when length < 4 (server also enforces)
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      var u = document.getElementById('username').value || '';
+      var p = document.getElementById('password').value || '';
+      if(u.trim().length < 4 || p.length < 4){
+        e.preventDefault();
+        alert('Username and password must be at least 4 characters.');
+      }
+    });
+  </script>
+</body>
+</html>

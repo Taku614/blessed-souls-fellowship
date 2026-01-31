@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayer Content | Group B</title>
+
+<style>
+/* Background Animation */
+@keyframes flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: linear-gradient(-45deg, #0d0000, #330000, #660000, #1a0000);
+    background-size: 400% 400%;
+    animation: flow 14s ease infinite;
+    min-height: 100vh;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Card */
+.card {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(18px);
+    border-radius: 35px;
+    padding: 35px 28px;
+    width: 95%;
+    max-width: 700px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+}
+
+/* Headings */
+h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffcc00;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Prayer Text */
+.prayer p {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Navigation Buttons */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.nav button {
+    background: #ffcc00;
+    border: none;
+    border-radius: 15px;
+    padding: 10px 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.nav button:hover {
+    background: #ffaa00;
+}
+
+/* Footer */
+.footer {
+    margin-top: 25px;
+    text-align: center;
+    font-weight: 900;
+    color: #00ffcc;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Prayer points against kuitirwa utsinye</h1>
+
+<div class="prayer">
+
+<p>1. Wese akandiitira utsinye nekuda kwegodo, ndakavhura hupenyu hwangu kumunhu, izvo zvandakanga ndichiudza munhu ndichiudza Satan. Utsinye hwakaitwa kuti hupenyu hwangu hudonhe ngahuparadzwe zvino muZita raJesu Kristu.</p>
+
+<p>2. Pane murume wandakapa moyo wangu ndichiti ndawana anondida, asi agenda yake yaive yekundipa nhumbu obva andisiya. Baba, mubate zvekuti iye oga aone kuti utsinye hwaakandiitira, Mwari wandinonamata haarambe akanyarara muZita raJesu Kristu.</p>
+
+<p>3. Ndakaitirwa utsinye hwekusungwa kuti ndisashande semurume, utsinye hwekudyiswa nezvinhu zvakaipa. Baba, ndisunungurei muZita raJesu Kristu.</p>
+
+<p>4. Ndinoparadza zvese zvakaipa zvandakaitirwa, kunyanya kubatirwa destiny yangu. Ndaneta nemweya wenear misses nemweya weshaya rombo. Bva pahupenyu hwangu muZita raJesu Kristu.</p>
+
+<p>5. Musarega kuranga wakaipa. Pandinochema, zvinhu zvakewo ngazvidzokere kumashure. Akandiitira utsinye kuti zvinhu zvangu zviwire pa zero, ngaasazive rugare muZita raJesu Kristu.</p>
+
+<p>6. Kubiridzirwa kwese kwandakaitirwa nemunhu wandaivimba naye, kuburitswa kwema secrets, imba ikafa, basa rikapera, business rikadonha. Ishe, ndiporesei uye mundidzorerere muZita raJesu Kristu.</p>
+
+<p>7. Utsinye hwatakaitirwa sevana nemhuri, kusungirwa upenyu zvichinzi toda kuona kuti vanosvikepi. Ishe, tinunurei semhuri kubva musimba rerima muZita raJesu Kristu.</p>
+
+<p>8. Utsinye hwese hwandakaitirwa kuti ndisazvara, kugara ndiri we miscarriage nemisodzi. Ndinoparadza izvi neropa raJesu Kristu.</p>
+
+<p>9. Utsinye hwekutadza kubata mari, kuona mari asi isingasviki kwandiri. Handichadi kuona zvinhu nemaziso asi ndisingazvidye muZita raJesu Kristu.</p>
+
+<p>10. Utsinye hwekupiwa mweya wenhamo, kurarama hupenyu hwekugwesha, hwekudya ivhu. Baba, ndivatisei pamafuro manyoro muZita raJesu Kristu.</p>
+
+<p>11. Utsinye hwekugara ndiri ndega, kushaiwa rudo nevanhu. Ishe, dzorerai favor yangu mumaziso evanhu muZita raJesu Kristu.</p>
+
+<p>12. Ndinotaura ropa raJesu pautsinye hwekupiwa chikwambo, pauroyi, uye pazvinonamirwa mumuviri wangu. Zvose ngazviparadzwe muZita raJesu Kristu.</p>
+
+</div>
+
+<div class="nav">
+<button onclick="goGroup()">⬅ Prayer Group</button>
+<button onclick="goLanguage()">🌍 Language</button>
+<button onclick="goHome()">🏠 Home</button>
+</div>
+
+<div class="footer">BSF INTER D</div>
+
+</div>
+<script>
+/* Navigation Variables */
+var homeURL = " ../home.html";
+var languageURL = "language.html";
+var groupURL = "prayer_group.html";
+
+function goHome() {
+    window.location.href = homeURL;
+}
+
+function goLanguage() {
+    window.location.href = languageURL;
+}
+
+function goGroup() {
+    window.location.href = groupURL;
+}
+</script>
+
+</body>
+</html>

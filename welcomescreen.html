@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSF INTER D | Initializing</title>
+    <style>
+        /* High-Performance Glitter Background */
+        @keyframes glitterFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Loading Dots Animation */
+        @keyframes blink {
+            0% { opacity: 0.2; }
+            20% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+
+        .dot {
+            animation: blink 1.4s infinite both;
+            font-size: 40px;
+        }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #ff0055, #00ff88, #ffcc00);
+            background-size: 400% 400%;
+            animation: glitterFlow 10s ease infinite;
+            overflow: hidden;
+            color: white;
+        }
+
+        .glass-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 60px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .main-text {
+            font-size: 50px;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: -2px;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .timer-circle {
+            margin-top: 30px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container" id="welcome">
+        <img src="images/logo.jpg" alt="logo" class="logo-img" id="logoImg">
+
+        <div class="loading-text" style="margin-top:18px;">
+            Initializing<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+        </div>
+
+        <div class="timer-circle" id="timerDisplay">
+            Redirecting in 4 seconds...
+        </div>
+    </div>
+
+    <script>
+        // target after welcome
+        var registerUrl = "register.html";
+        var timeLeft = 4; // seconds to display logo
+
+        // Ensure image is loaded before starting countdown (prevents flicker)
+        var img = document.getElementById('logoImg');
+
+        function startCountdown(){
+            document.getElementById('timerDisplay').innerText = 'Redirecting in ' + timeLeft + ' seconds...';
+            var countdown = setInterval(function() {
+                timeLeft--;
+                document.getElementById('timerDisplay').innerText = 'Redirecting in ' + timeLeft + ' seconds...';
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    // fade out and redirect
+                    document.getElementById('welcome').style.opacity = '0';
+                    document.getElementById('welcome').style.transition = '600ms ease';
+                    setTimeout(function(){ window.location.href = registerUrl; }, 700);
+                }
+            }, 1000);
+        }
+
+        if (img.complete) {
+            // small delay to ensure user sees image
+            setTimeout(startCountdown, 200);
+        } else {
+            img.addEventListener('load', function(){ setTimeout(startCountdown, 200); });
+            img.addEventListener('error', function(){ setTimeout(startCountdown, 200); });
+        }
+    </script>
+
+</body>
+</html>
